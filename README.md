@@ -17,6 +17,17 @@ Scope of Work
 - Document clock and reset assumptions.
 - Prepare truth tables and supporting datasets.
 - Develop and verify the design using appropriate tools.
+Boolean Expression
+
+Y=R'EAB
+
+Where:
+
+ R – Reset
+ E – Enable
+ A – Input A
+ B – Input B
+ Y – Output
 
 Tools and Technologies
 
