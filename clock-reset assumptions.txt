@@ -1,0 +1,45 @@
+PROJECT:DIGITAL CONTROLLER
+
+CLOCK AND RESET ASSUMPTIONS
+
+1.Clock Assumptions
+   1.The controller is assumed to use a rising-edge-triggered clock.
+   2.The output is evaluated and updated at the rising edge of the clock.
+2.Reset Assumptions
+   1.The reset input is identified as reset
+   2.Reset polarity is inferred to be active-HIGH from the supplied truth table.
+   3.When reset = 1, reset is asserted and the output is forced to 0.
+   4.When reset = 0, reset is de-asserted and normal operation is allowed.
+   5.For this design assumption, reset is evaluated at the rising edge of the clock.
+3.Enable Assumptions
+   1.When enable = 1, the controller is allowed to operate.
+   2.When enable = 0, the output is 0.
+4.Input Assumptions
+   1.The inputs are input A and input B.
+   2.Both inputs are binary signals.
+   3.Valid input values are 0 and 1.
+5.Output Logic
+   The output is 1 only when all the following conditions are satisfied:
+    a. reset=0
+    b. enable=1
+    c. input A=1
+    d. input B=1
+   For all other input combinations, the output is 0.
+Boolean Expression
+  Y=R'EAB
+   Where:
+    R = Reset
+    E = Enable
+    A = Input A
+    B = Input B
+    Y = Output
+
+
+
+      
+     
+    
+     
+
+
+    
