@@ -1,0 +1,4 @@
+﻿test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,1,1,PASS,Verilog validation output
+T02,Missing input,Rejected:Missing input,Rejected:Missing input,PASS,Verilog validation output
+T03,Constration violation,Rejected:Invalid binary input,Rejected:Invalid binary input,PASS,Verilog validation output
