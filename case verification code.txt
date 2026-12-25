@@ -1,0 +1,20 @@
+module digital_controller (
+    output reg output_y,
+    input reset,
+    input enable,
+    input input_a,
+    input input_b,
+    input clk
+);
+
+always @(posedge clk)
+begin
+    if (reset)
+        output_y <= 1'b0;
+    else if (enable)
+        output_y <= input_a & input_b;
+    else
+        output_y <= 1'b0;
+end
+
+endmodule

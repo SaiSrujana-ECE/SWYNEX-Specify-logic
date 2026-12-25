@@ -1,0 +1,98 @@
+`timescale 1ns/1ps
+
+module tb_digital_controller;
+
+reg clk;
+reg reset;
+reg enable;
+reg input_a;
+reg input_b;
+
+wire output_y;
+
+integer errors;
+integer i;
+
+reg [3:0] combination;
+reg expected_output;
+
+digital_controller dut (
+    .clk(clk),
+    .reset(reset),
+    .enable(enable),
+    .input_a(input_a),
+    .input_b(input_b),
+    .output_y(output_y)
+);
+
+// Clock generation
+initial begin
+    clk = 0;
+    forever #5 clk = ~clk;
+end
+
+initial begin
+
+    errors = 0;
+
+    $display("==========================================");
+    $display(" DIGITAL CONTROLLER - 16 CASE VERIFICATION");
+    $display("==========================================");
+    $display("Combination | Expected | Observed | Status");
+    $display("------------------------------------------");
+
+    // Test all 16 combinations
+    for (i = 0; i < 16; i = i + 1) begin
+
+        combination = i;
+
+        // Apply input combinations
+        reset   = combination[3];
+        enable  = combination[2];
+        input_a = combination[1];
+        input_b = combination[0];
+
+        // Calculate expected output
+        expected_output =
+            (!reset) && enable && input_a && input_b;
+
+        // Wait for clock edge
+        @(posedge clk);
+        #1;
+
+        // Compare expected and actual outputs
+        if (output_y === expected_output) begin
+
+            $display("    %b      |    %b     |    %b     | PASS",
+                combination, expected_output, output_y);
+
+        end
+        else begin
+
+            $display("    %b      |    %b     |    %b     | FAIL",
+                combination, expected_output, output_y);
+
+            errors = errors + 1;
+
+        end
+
+    end
+
+    $display("------------------------------------------");
+    $display("TOTAL TEST CASES : 16");
+    $display("PASSED           : %0d", 16-errors);
+    $display("FAILED           : %0d", errors);
+    $display("------------------------------------------");
+
+    if (errors == 0)
+        $display("ALL TESTS PASSED");
+    else
+        $display("VERIFICATION FAILED");
+
+    $display("==========================================");
+
+    $finish;
+
+end
+
+endmodule
